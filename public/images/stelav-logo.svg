@@ -1,0 +1,35 @@
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="200" fill="#f5f5f5"/>
+  
+  <!-- Letter S -->
+  <path d="M40 60 Q40 40 60 40 L90 40 Q110 40 110 60 L110 80 Q110 90 100 90 L70 90 Q60 90 60 100 L60 120 Q60 140 80 140 L110 140 Q130 140 130 120" 
+        fill="none" stroke="#0000FF" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Building 1 (dark blue) -->
+  <rect x="120" y="80" width="20" height="80" fill="#1E3A8A"/>
+  <rect x="125" y="85" width="3" height="3" fill="white"/>
+  <rect x="132" y="85" width="3" height="3" fill="white"/>
+  <rect x="125" y="92" width="3" height="3" fill="white"/>
+  <rect x="132" y="92" width="3" height="3" fill="white"/>
+  
+  <!-- Building 2 (orange) -->
+  <rect x="150" y="40" width="25" height="120" fill="#FF8C00"/>
+  
+  <!-- Building 3 (orange) -->
+  <rect x="180" y="60" width="20" height="100" fill="#FFA500"/>
+  
+  <!-- House structure -->
+  <polygon points="220,100 240,80 260,100" fill="#1E3A8A"/>
+  <rect x="225" y="100" width="30" height="40" fill="white"/>
+  
+  <!-- House windows -->
+  <rect x="230" y="110" width="8" height="8" fill="#FF8C00"/>
+  <rect x="242" y="110" width="8" height="8" fill="#FF8C00"/>
+  <rect x="230" y="122" width="8" height="8" fill="#FF8C00"/>
+  <rect x="242" y="122" width="8" height="8" fill="#FF8C00"/>
+  
+  <!-- Letter L -->
+  <path d="M280 60 L280 140 L330 140" 
+        fill="none" stroke="#008000" stroke-width="12" stroke-linecap="round"/>
+</svg>

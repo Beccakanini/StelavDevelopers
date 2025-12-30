@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STELAV DEVELOPERS - Project Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+        /* Project Image Previews */
+.project-image-preview-section {
+    margin: 15px 0;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+.project-main-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+}
+
+.project-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.project-image-thumbnails {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px 0;
+}
+
+.image-thumbnail {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaeaea;
+}
+
+.image-thumbnail:hover {
+    border-color: #3498db;
+    transform: translateY(-2px);
+}
+
+.image-thumbnail.active {
+    border-color: #2980b9;
+}
+
+.image-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-thumbnail.more-images {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.image-thumbnail.more-images:hover {
+    background: #2980b9;
+}
+
+.no-image-placeholder {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+.no-image-placeholder i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    display: block;
+    color: #ddd;
+}
+
+.no-image-placeholder span {
+    font-size: 14px;
+}
+    </style>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="images/stelav-logo.svg" alt="STELAV DEVELOPERS" class="company-logo">
+                    <h1>STELAV DEVELOPERS</h1>
+                    <span class="management-label">Project Management</span>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="projects">Projects</button>
+                    <button class="nav-tab" data-tab="gallery">Gallery</button>
+                    <button class="nav-tab" data-tab="upload">Upload Images</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Projects Tab -->
+            <div id="projects-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Project Management</h2>
+                    <button id="add-project-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Project
+                    </button>
+                </div>
+
+                <!-- Project Filters -->
+                <div class="filters">
+                    <select id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="planning">Planning</option>
+                        <option value="in progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select id="type-filter">
+                        <option value="">All Types</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="residential">Residential</option>
+                        <option value="industrial">Industrial</option>
+                    </select>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="projects-grid">
+                    <!-- Projects will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div id="gallery-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Project Gallery</h2>
+                    <select id="gallery-project-filter">
+                        <option value="">Select Project</option>
+                    </select>
+                </div>
+                <div id="gallery-grid" class="gallery-grid">
+                    <!-- Images will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div id="upload-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Upload Project Images</h2>
+                    <p class="upload-info">Files are uploaded directly to local storage
+                </div>
+                
+                <div class="upload-section">
+                    <form id="upload-form" class="upload-form">
+                        <div class="form-group">
+                            <label for="project-select">Select Project:</label>
+                            <select id="project-select" required>
+                                <option value="">Select a project</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="image-files">Select Images:</label>
+                            <div class="file-upload-area" id="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop images here or click to select</p>
+                                <p class="upload-note">Files will be uploaded directly to local storage</p>
+                                <input type="file" id="image-files" name="images" multiple accept="image/*" required>
+                            </div>
+                        </div>
+
+                        <div id="selected-files" class="selected-files"></div>
+
+                        <button type="submit" class="btn btn-primary" id="upload-btn">
+                            <i class="fas fa-upload"></i> Upload to local storage
+                        </button>
+                    </form>
+
+                    <div id="upload-progress" class="upload-progress hidden">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p class="progress-text">Uploading directly to S3...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Project</h3>
+                <span class="close-btn" id="close-modal">&times;</span>
+            </div>
+            <form id="project-form" class="project-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-name">Project Name *</label>
+                        <input type="text" id="project-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-type">Project Type *</label>
+                        <select id="project-type" name="type" required>
+                            <option value="">Select Type</option>
+                            <option value="Commercial Construction">Commercial Construction</option>
+                            <option value="Residential Development">Residential Development</option>
+                            <option value="Industrial Construction">Industrial Construction</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="project-description">Description *</label>
+                    <textarea id="project-description" name="description" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-status">Status</label>
+                        <select id="project-status" name="status">
+                            <option value="Planning">Planning</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-listing-type">Listing Type</label>
+                        <select id="project-listing-type" name="listingType">
+                            <option value="">Select Type</option>
+                            <option value="for-sale">For Sale</option>
+                            <option value="for-rent">For Rent</option>
+                            <option value="client-project">Client Project</option>
+                        </select>
+                        <small class="form-help">For Sale/Rent: Shows in Available Properties when completed. Client Project: Only shows in portfolio.</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-budget">Budget ($)</label>
+                        <input type="number" id="project-budget" name="budget" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-bedrooms">Bedrooms</label>
+                        <input type="number" id="project-bedrooms" name="bedrooms" min="0" max="20">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-bathrooms">Bathrooms</label>
+                        <input type="number" id="project-bathrooms" name="bathrooms" min="0" max="20" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-sqft">Square Footage</label>
+                        <input type="number" id="project-sqft" name="squareFootage" min="0" placeholder="e.g. 1500">
+                        <small class="form-help">Total interior square footage of the property</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-price">Sale Price ($)</label>
+                        <input type="number" id="project-price" name="price" min="0">
+                        <small class="form-help">For properties listed for sale</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-monthly-rent">Monthly Rent ($)</label>
+                        <input type="number" id="project-monthly-rent" name="monthlyRent" min="0">
+                        <small class="form-help">For properties listed for rent</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-airbnb-url">Airbnb Listing URL</label>
+                        <input type="url" id="project-airbnb-url" name="airbnbUrl" placeholder="https://www.airbnb.com/rooms/...">
+                        <small class="form-help">Direct link to this property's Airbnb listing</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-booking-url">Booking.com Listing URL</label>
+                        <input type="url" id="project-booking-url" name="bookingComUrl" placeholder="https://www.booking.com/hotel/...">
+                        <small class="form-help">Direct link to this property's Booking.com listing</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="project-listing-image">Property Listing Image</label>
+                    <div class="file-upload-area listing-image-upload" id="listing-image-upload">
+                        <i class="fas fa-image"></i>
+                        <p>Upload a main listing image for this property</p>
+                        <p class="upload-note">This image will be shown on the properties listing page</p>
+                        <input type="file" id="project-listing-image" name="listingImage" accept="image/*">
+                    </div>
+                    <div id="listing-image-preview" class="image-preview hidden">
+                        <img id="listing-preview-img" src="" alt="Listing image preview">
+                        <button type="button" id="remove-listing-image" class="btn btn-danger btn-small">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                    <small class="form-help">Upload a high-quality image that represents this property best for the listings page</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-start-date">Start Date</label>
+                        <input type="date" id="project-start-date" name="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-end-date">End Date</label>
+                        <input type="date" id="project-end-date" name="endDate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="project-location">Location</label>
+                    <input type="text" id="project-location" name="location">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-contractor">Contractor</label>
+                        <input type="text" id="project-contractor" name="contractor">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-architect">Architect</label>
+                        <input type="text" id="project-architect" name="architect">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-content image-modal-content">
+            <span class="close-btn" id="close-image-modal">&times;</span>
+            <img id="modal-image" src="" alt="Full size image">
+            <div class="image-info">
+                <p id="image-filename"></p>
+                <button id="delete-image-btn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete Image
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
